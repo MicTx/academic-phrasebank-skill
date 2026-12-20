@@ -4,8 +4,8 @@
 
 [English](README.en.md) | [简体中文](README.md)
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/MicTx/academic-phrasebank-skill)](https://github.com/MicTx/academic-phrasebank-skill/releases/latest)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/github/v/tag/MicTx/academic-phrasebank-skill)](https://github.com/MicTx/academic-phrasebank-skill/tags)
 
 It drafts, translates, restructures, diagnoses, and polishes scientific manuscripts while keeping the author's evidence, terminology, citations, and uncertainty visible.
 
@@ -59,11 +59,14 @@ Run the installer from this repository or from a release archive:
 ./install.sh
 ```
 
+Keep `skill-files.txt` and the skill directory beside the installer. Only listed files are installed. Running the installer again replaces the installed copies. After both installations succeed, it removes the legacy directories `academic-phrasebank-assistant` and `sci-academic-writing`. Back up any local edits first.
+
 By default it installs to both Codex and Claude Code. Use separate directories for a smoke test:
 
 ```bash
-CODEX_SKILLS_DIR=/tmp/academic-phrasebank-codex \
-CLAUDE_SKILLS_DIR=/tmp/academic-phrasebank-claude \
+test_root=$(mktemp -d)
+CODEX_SKILLS_DIR="$test_root/codex" \
+CLAUDE_SKILLS_DIR="$test_root/claude" \
 ./install.sh
 ```
 
@@ -79,9 +82,8 @@ Use a reference page as a pattern library for a rhetorical move. Adapt its frame
 
 - [Support](SUPPORT.md) explains what to include in a usage question or bug report.
 - [Security policy](SECURITY.md) explains private vulnerability reporting.
-- Contributors can read `CONTRIBUTING.md` for content rules and pull-request checks, and `DEVELOPMENT.md` for reference rebuilds, validation, and release builds in the source repository.
 - [Changelog](CHANGELOG.md) records public changes.
 
 ## License
 
-Original project code, installer, and project documentation are licensed under the Apache License, Version 2.0. Phrasebank-derived material remains upstream material; attribution and source information are in [NOTICE.md](NOTICE.md).
+Original software in this version, including the installer, uses [PolyForm Noncommercial 1.0.0](LICENSE). Commercial use requires separate written authorization. Original project documentation uses the [Apache License 2.0](LICENSE-APACHE). Phrasebank-derived material remains upstream material; attribution and source information are in [NOTICE.md](NOTICE.md).

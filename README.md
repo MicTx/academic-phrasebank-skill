@@ -4,8 +4,8 @@
 
 [English](README.en.md) | [简体中文](README.md)
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/MicTx/academic-phrasebank-skill)](https://github.com/MicTx/academic-phrasebank-skill/releases/latest)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/github/v/tag/MicTx/academic-phrasebank-skill)](https://github.com/MicTx/academic-phrasebank-skill/tags)
 
 它可以起草、翻译、重构、诊断和润色科研手稿，同时保留作者的证据、术语、引用和不确定性。
 
@@ -59,11 +59,14 @@ sentence, and phrase levels. Do not rewrite it yet. Keep [REF] unchanged.
 ./install.sh
 ```
 
+请保留安装器旁的 `skill-files.txt` 和技能目录。安装器只复制清单中的文件。再次运行会替换已安装的副本，两个目标都安装成功后才会删除旧名称 `academic-phrasebank-assistant` 和 `sci-academic-writing` 的目录。如有本地修改，请先备份。
+
 默认会同时安装到 Codex 和 Claude Code。可以使用独立目录进行 smoke test：
 
 ```bash
-CODEX_SKILLS_DIR=/tmp/academic-phrasebank-codex \
-CLAUDE_SKILLS_DIR=/tmp/academic-phrasebank-claude \
+test_root=$(mktemp -d)
+CODEX_SKILLS_DIR="$test_root/codex" \
+CLAUDE_SKILLS_DIR="$test_root/claude" \
 ./install.sh
 ```
 
@@ -79,9 +82,8 @@ CLAUDE_SKILLS_DIR=/tmp/academic-phrasebank-claude \
 
 - [支持](SUPPORT.md) 说明使用问题或 bug 报告应包含哪些信息。
 - [安全策略](SECURITY.md) 说明如何私下报告漏洞。
-- 贡献者可以在源码仓库中阅读 `CONTRIBUTING.md` 了解内容规则和 pull request 检查，阅读 `DEVELOPMENT.md` 了解参考重建、校验和发布构建。
 - [变更日志](CHANGELOG.md) 记录公开变更。
 
 ## 许可证
 
-原始项目代码、安装器和项目文档采用 Apache License 2.0。Phrasebank 派生材料仍属于上游材料；归属与来源信息见 [NOTICE.md](NOTICE.md)。
+本版本的原创软件代码（含安装器）采用 [PolyForm Noncommercial 1.0.0](LICENSE)，商业使用需另获书面授权。原创项目文档采用 [Apache License 2.0](LICENSE-APACHE)。Phrasebank 派生材料仍属于上游材料；归属与来源信息见 [NOTICE.md](NOTICE.md)。

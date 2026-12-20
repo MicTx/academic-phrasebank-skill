@@ -4,8 +4,17 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
+### Fixed
+
+- Reinstalling now updates existing Codex and Claude Code copies and restores the first copy if the second update fails.
+- Incomplete writing page lists no longer replace a complete reference snapshot.
+
 ### Changed
 
+- This snapshot uses PolyForm Noncommercial 1.0.0 for original software. Commercial use requires separate written authorization. See [NOTICE.md](NOTICE.md) for documentation and upstream attribution.
+- Source installations and release archives now share `skill-files.txt`. Keep this file beside the installer. Local drafts and development evaluations stay out of installed copies.
 - Switched to a Chinese-primary README layout: `README.md` is now the Simplified Chinese entry point and `README.en.md` is the English edition, matching the bilingual repository description.
 
 ## [0.1.1] - 2026-10-04
@@ -41,6 +50,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 - Cleaned malformed inline HTML extraction and hidden layout markers in generated references.
 
-[Unreleased]: https://github.com/MicTx/academic-phrasebank-skill/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/MicTx/academic-phrasebank-skill/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/MicTx/academic-phrasebank-skill/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/MicTx/academic-phrasebank-skill/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/MicTx/academic-phrasebank-skill/releases/tag/v0.1.0
