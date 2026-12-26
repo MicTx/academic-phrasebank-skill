@@ -55,7 +55,11 @@ two short sentences describing the meaning-preservation checks.
 
 一版合格的结果可以是：
 
-> Among the 248 households, the intervention group had a higher recycling rate than the control group (β = 0.18, 95% CI 0.07–0.29, p = 0.002). This association remained after adjustment for income and household size. The findings describe a difference between the groups in this sample; they do not establish that the intervention caused the increase or that the result generalises to all urban households.
+> Among the 248 households, the intervention group had a higher recycling rate than the control group (β = 0.18, 95% CI 0.07–0.29, p = 0.002). This association remained after adjustment for income and household size.
+
+**修改说明**
+
+The revision preserves the group comparison, reported statistics and adjustment variables. It limits the finding to the observed association in this sample because the supplied evidence establishes neither causation nor generalisability to all urban households.
 
 现在对照原文核查：
 
@@ -65,7 +69,7 @@ two short sentences describing the meaning-preservation checks.
 4. income 和 household size 是否仍然存在？
 5. 是否还把 association 写成 causes、proves 或 will apply？
 
-最后一句不是为了让文章听起来更弱，而是让读者知道证据到哪里为止。谨慎表达的目标是精确，不是含糊。
+原文只说调整后关联仍然存在，没有说明这组统计量是否来自调整后的分析，因此不能补上 “remained statistically significant”。如果作者只要求修语法，保留原来的科学判断，在允许附注时指出证据不足。这里作者明确要求收窄结论，所以正文只保留观察，修改理由放在附注里。
 
 ## 5. 同一套方法可以用于翻译
 
@@ -94,7 +98,11 @@ followed by one short note if an ambiguity must remain visible.
 
 ## 6. Discussion 先分动作，再修句子
 
-如果一段话把结果、解释、局限和政策承诺揉在一起，先让工具拆成四个动作：
+一段 Discussion 可能同时包含结果、解释、局限和应用建议。看这段示例原稿。
+
+> Our model reduced prediction error by 22% (RMSE 4.1 versus 5.3). Therefore, the attention layer captures the true causal structure of the system. This agrees with Lee et al. (2021), although our study used one region and one season [REF]. The model will work in every region and can replace field measurements. We did not test transfer to other seasons or regions, but this limitation is not important because the improvement is large.
+
+这里的 “This” 有歧义。它可能指误差降低，也可能指因果机制。下例假设作者已确认前者。没有这一信息时，应保留歧义或只问清引文指向。
 
 ```text
 $academic-phrasebank-skill
@@ -102,15 +110,17 @@ Restructure this Discussion passage into four moves: observed result,
 possible interpretation, limitation, and implication.
 Keep 22%, RMSE 4.1 versus 5.3, one region, one season,
 Lee et al. (2021), and [REF] unchanged.
+Lee et al. (2021) refers to the reduction in prediction error.
+Keep [REF] with the one-region, one-season limitation.
 Treat the attention layer as a possible explanation, not a demonstrated
 causal mechanism. Do not claim universal transfer or replacement of field measurements.
 ```
 
 重构后的逻辑应当是：
 
-> The model reduced prediction error by 22%, with RMSE decreasing from 5.3 to 4.1. The attention layer may contribute to this improvement, although the present results do not establish that it captures the system's causal structure. Because the analysis covered one region and one season, transferability to other regions and seasons remains untested. The model therefore warrants evaluation on broader datasets before it is considered for applications that currently rely on field measurements (see [REF]).
+> The model reduced prediction error by 22% (RMSE 4.1 versus 5.3), consistent with the reduction reported by Lee et al. (2021). The attention layer may have contributed to this improvement, but the results do not establish that it captures the system's causal structure. The analysis covered only one region and one season [REF]. Transfer to other regions or seasons remains untested. Further evaluation is needed before the model can be considered as a substitute for field measurements.
 
-四句分别承担观察、可能解释、局限和有条件的含义。它们不再互相冒充。
+改后逐条检查。Lee et al. (2021) 仍与误差降低放在一起，不能用来证明注意力层识别了因果结构。`[REF]` 仍跟随研究覆盖范围，不能挪到替代实地测量的建议后面。
 
 ## 7. 处理整篇手稿时，从高层往下走
 
@@ -121,6 +131,8 @@ causal mechanism. Do not claim universal transfer or replacement of field measur
 3. **修复段落。** 每段只保留一个主动作，并补上证据到结论的桥。
 4. **润色句子。** 再处理语法、清晰度、连接和学术语域。
 5. **统一全文。** 最后检查术语、缩写、单位、图表引用、时态和谨慎程度。
+
+例如，原稿写的是 “We sampled two regions. Both regions lie on the coast.” 作者只把调查总数更正为三个地区。可改成 “The survey covered three regions. Two were reported to be coastal.” 原稿只提供了两个地区的地理信息，第三个地区是否沿海仍未说明。原稿里另一个“每次试验重复两次”也应原样保留。
 
 如果只想知道问题在哪里，明确要求 diagnose 且暂不改写：
 
@@ -173,3 +185,39 @@ Text:
 5. 这段文字是否仍属于目标章节？
 
 如果有一项答不上来，就把问题交回作者或相应的科学工作流。这个 skill 能让已有证据更清楚、更连贯、更可审查，但不能替代研究判断。
+
+## 离线核对
+
+已有两份 UTF-8 纯文本时，可以在安装后的技能目录运行下列命令。脚本只需要 Python 3.9 或更高版本的标准库，读取本地文本，结果输出到终端。请只比较对应的正文，排除提示词和修改说明。直接粘贴的短文可以逐句核对，无须另存文件。
+
+```bash
+python3 scripts/check_preservation.py original.txt revised.txt
+```
+
+脚本比较每个标记的出现次数，并给出差异所在行。可识别数字、常用单位和统计表达式、简单作者年份引文、方括号编号、常见 LaTeX 引文、DOI 和 `[REF]`。可重复使用 `--protect RF` 这样的参数指定原文中确实存在的术语，区分大小写。一个输入路径可用 `-` 代表标准输入。
+
+**段落改序时，用相同编号标记同一项主张。** 下列两份示例每行由编号、一个制表符和正文组成。编号可用字母、数字、下划线、点、短横线或冒号，每份文件中各出现一次。
+
+原稿 `original.tsv`
+
+```tsv
+comparison	The reduction agrees with Lee et al. (2021).
+scope	The analysis covered one region and one season [REF].
+```
+
+改稿 `revised.tsv`
+
+```tsv
+scope	The analysis covered one region and one season.
+comparison	The reduction agrees with Lee et al. (2021) [REF].
+```
+
+```bash
+python3 scripts/check_preservation.py original.tsv revised.tsv --claims
+```
+
+全文中 `[REF]` 仍出现一次。逐条比对会指出 `scope` 少了一处、`comparison` 多了一处。把它移回覆盖范围那句，就可以保留新的句序。编号需要按实际含义配对，脚本不会猜测哪两句在说同一件事。
+
+加 `--json` 可获得结构化输出。退出码 `0` 表示检测到的标记一致，`1` 表示发现差异或缺少可比较的标记，`2` 表示输入有误。已授权的更正也会报告差异，请对照作者要求逐项确认。
+
+脚本不解析英文数词、跨行引文或复杂公式。对上面地区扩大的例子，可以用 `--protect Both` 提醒自己复核 “Both” 的改动。即使退出码为 `0`，也要检查组别、方向、否定、频率和因果强度。例如 “may increase” 变为 “increases” 不会改变数字。

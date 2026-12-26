@@ -5,7 +5,7 @@
 [English](README.en.md) | [简体中文](README.md)
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/github/v/tag/MicTx/academic-phrasebank-skill)](https://github.com/MicTx/academic-phrasebank-skill/tags)
+[![Release](https://img.shields.io/github/v/release/MicTx/academic-phrasebank-skill)](https://github.com/MicTx/academic-phrasebank-skill/releases/latest)
 
 它可以起草、翻译、重构、诊断和润色科研手稿，同时保留作者的证据、术语、引用和不确定性。
 
@@ -41,7 +41,19 @@ sentence, and phrase levels. Do not rewrite it yet. Keep [REF] unchanged.
 - 观察、关联、可能机制、含义和建议之间的证据差异。
 - 样本、研究设计和证据支持的范围。
 
+改稿时会核对每项数据和引文属于哪条主张。只要求改语法时，保留原来的科学判断。明确要求收窄结论或给出事实更正时，再同步检查摘要、正文和图表中受影响的表述。
+
 这个 skill 不会编造结果、机制、方法、参考文献或统计数据，也不会把 Phrasebank 示例中的 `X`、`Smith` 或 `Jones` 变成用户研究的事实。
+
+## 比较两份稿件
+
+可以直接要求“逐条比较原稿和改稿，指出数字、引文归属或语气变化，先不要改写”。已有 UTF-8 纯文本文件时，还可以在技能目录用 Python 3.9 或以上版本离线检查。
+
+```bash
+python3 scripts/check_preservation.py original.txt revised.txt
+```
+
+普通模式按全文统计数字、常见单位、引文和占位符的出现次数。重排段落后，可用 [`--claims` 逐条核对](academic-phrasebank-skill/docs/tutorial.md#离线核对)，发现总数不变但引文换了位置的情况。标记一致仍需复核否定、方向、范围和证据强度。日常编辑无需安装 Python。
 
 ## 选择合适的指南
 

@@ -5,7 +5,7 @@
 [English](README.en.md) | [简体中文](README.md)
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/github/v/tag/MicTx/academic-phrasebank-skill)](https://github.com/MicTx/academic-phrasebank-skill/tags)
+[![Release](https://img.shields.io/github/v/release/MicTx/academic-phrasebank-skill)](https://github.com/MicTx/academic-phrasebank-skill/releases/latest)
 
 It drafts, translates, restructures, diagnoses, and polishes scientific manuscripts while keeping the author's evidence, terminology, citations, and uncertainty visible.
 
@@ -41,7 +41,19 @@ sentence, and phrase levels. Do not rewrite it yet. Keep [REF] unchanged.
 - The difference between an observation, an association, a possible mechanism, an implication, and a recommendation.
 - The stated scope of the sample, design, and evidence.
 
+The skill keeps each value and citation with its claim. A grammar-only request leaves the author's scientific position intact. When you authorise a correction or ask to narrow a claim, it checks related statements in the supplied abstract, text and captions.
+
 The skill does not invent results, mechanisms, methods, references, or statistics. It does not turn `X`, `Smith`, or `Jones` from a Phrasebank example into a fact about a user's study.
+
+## Compare two versions
+
+Ask the skill to compare the original and revision claim by claim, flagging changed values, attribution or certainty without rewriting. For existing UTF-8 text files, you can also run an offline check from the skill directory with Python 3.9 or later.
+
+```bash
+python3 scripts/check_preservation.py original.txt revised.txt
+```
+
+The default check counts numbers, common units, citations and placeholders across each file. To catch swapped citations after reordering, use [`--claims` with matching IDs](academic-phrasebank-skill/docs/tutorial.md#离线核对). Put one claim per line in each file, with a unique ID, a tab and its text. Repeat `--protect TERM` for exact terms. Exit codes are 0 for matching markers, 1 for differences or missing markers and 2 for input errors. Always check negation, direction, scope and certainty separately. Ordinary editing works without Python.
 
 ## Choose the right guide
 

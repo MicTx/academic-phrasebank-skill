@@ -37,11 +37,11 @@ done
 
 stage() {
   next=$1/next
-  mkdir -p "$next/agents" "$next/docs" "$next/references"
+  mkdir -p "$next/agents" "$next/docs" "$next/references" "$next/scripts"
   while IFS= read -r file || [ -n "$file" ]; do
     case "$file" in
       *..*|*[!a-zA-Z0-9./_-]*|*/*/*) fail "Invalid skill path: $file" ;;
-      SKILL.md|agents/openai.yaml|docs/*.md|references/*.md) ;;
+      SKILL.md|agents/openai.yaml|docs/*.md|references/*.md|scripts/check_preservation.py) ;;
       *) fail "Unexpected skill path: $file" ;;
     esac
     source_file=$SOURCE_DIR/$file
@@ -52,7 +52,8 @@ stage() {
     cmp -s "$source_file" "$next/$file" || fail "Incomplete copy: $file"
   done < "$FILES"
   for file in SKILL.md agents/openai.yaml docs/introduction.md docs/tutorial.md \
-      references/index.md references/revision-framework.md references/source-coverage.md; do
+      references/index.md references/revision-framework.md references/source-coverage.md \
+      scripts/check_preservation.py; do
     [ -s "$next/$file" ] || fail "Missing required file: $file"
   done
   # Match literal Markdown backticks in the reference index.

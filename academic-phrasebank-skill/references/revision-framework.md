@@ -1,141 +1,96 @@
 # Multi-Level Manuscript Revision Framework
 
-Use this file when a request involves more than one sentence or more than one kind of edit. The key question is not “which word sounds better?” It is “what does the reader need next, and which level owns that problem?”
-
-Work from the highest necessary level downward. Stop when the request is solved.
+Work from the highest necessary level downward, within the author's brief. Stop when the request is solved. For a specific wording problem, jump to [phrase groups](#phrase-groups-for-evidence-sensitive-edits).
 
 ## Triage
 
-Choose one primary mode and add secondary modes only when the text requires them.
+Use the editing permissions in [the skill contract](../SKILL.md). A diagnosis locates the problem and stops. A polish may expose an issue that requires an author decision. A request for a stronger style permits direct language, never a stronger finding.
 
-- **Draft:** create prose from supplied claims, results, notes, or an outline.
-- **Translate:** move the text into academic English while preserving meaning and stance.
-- **Rewrite:** recast existing prose while retaining scientific meaning and scope.
-- **Polish:** improve grammar, clarity, concision, flow, and register.
-- **Line edit:** revise sentence by sentence and explain changes when requested.
-- **Restructure:** change section function, paragraph order, or argument architecture.
-- **Diagnose:** identify problems without rewriting unless requested.
-- **Style unify:** harmonise terminology, tense, voice, stance, rhythm, and register across the supplied text.
+Before restructuring, separate each assertion from its neighbours. Consider the two claims in “At the coastal stations, runoff fell by 6 mm in winter [3]. Reduced rainfall may explain the decline.” Keep the following distinctions in mind.
 
-A request for “full-manuscript” or “comprehensive” work means that all six revision passes below are relevant. It does not mean that every sentence needs the same amount of intervention.
+| Source assertion | Preserve through splitting or reordering | Reject |
+| --- | --- | --- |
+| Observation | Coastal stations, winter, runoff down by 6 mm, [3] | A drop **to** 6 mm or a year-round effect |
+| Proposed explanation | Reduced rainfall as one possibility | A demonstrated cause or a claim that [3] established the explanation |
+
+If the author supplies two versions for comparison, match the assertions by subject, outcome and conditions before inspecting their wording. Several sentences can express one claim or a single sentence can contain several. Look for omissions in one direction and additions in the other.
 
 ## Style Profile
 
-Create this profile before broad rewriting. If no journal or sample is supplied, use the conservative defaults.
+For broad work, follow the target journal instructions or the author's strongest sample. Otherwise use these defaults.
 
-- **Register:** concise, formal, field-specific, and non-promotional.
-- **Stance:** direct for procedures and observations; cautious for interpretation, mechanisms, implications, and recommendations.
-- **Terminology:** one main term for each concept; define abbreviations once and reuse them.
-- **Tense:** present for established knowledge and paper structure; past for completed methods and results; cautious modals for interpretation.
-- **Voice:** use a clear agent-action sentence when it helps; retain passive voice when the object, procedure, or result is the focus.
-- **Citation stance:** keep author-prominent and information-prominent patterns consistent within a section.
-- **Sentence rhythm:** vary sentence length and openings without hiding the logical relation.
-- **Hedging strength:** match certainty to design, data, and analysis. Neither inflate nor blur the claim.
-
-Treat the profile as a manuscript-wide constraint. A locally elegant sentence is still wrong if it breaks the surrounding terminology or evidence stance.
+- Keep a concise, formal register. Preserve technical terminology and define abbreviations once.
+- Match tense to function. Use past for completed work and present for established knowledge. Choose active or passive voice according to what should be in focus.
+- Keep citation stance consistent. Vary sentence rhythm without hiding the logical relation. Match hedging strength to the source in both directions.
 
 ## Pass 1: Manuscript Architecture
 
-First ask whether the whole text tells a traceable research story.
-
-Check for:
-
-- a visible problem, gap, objective, approach, key findings, and contribution;
-- a distinct job for each major section;
-- links from literature gap to method choice, from method to result, and from result to contribution;
-- claims of novelty, significance, or causality that exceed the supplied evidence.
-
-Typical repairs include reordering sections, splitting overloaded sections, merging duplicated material, moving misplaced interpretation, narrowing claims, and aligning the title, abstract, introduction, discussion, and conclusion.
-
-Do not begin with sentence polishing when the reader cannot tell what the manuscript is trying to establish.
+Trace the research question through the gap, objective, method, findings and contribution. Locate the first missing link. Within scope, reorder misplaced arguments or merge duplication. If the abstract and body disagree, report both locations and values. Never pick a winner based on section order.
 
 ## Pass 2: Section Function
 
-Check each section against its expected job.
-
-- **Introduction:** move from context to gap, objective, contribution, and paper structure.
-- **Literature review:** synthesize sources by theme and stance; do not produce a study-by-study list without a reason.
-- **Methods:** make design, data, procedures, variables, analysis, and reproducibility conditions traceable.
-- **Results:** report findings in relation to tables, figures, and statistics without importing Discussion claims.
-- **Discussion:** interpret findings through comparison, possible explanation, implication, limitation, and uncertainty.
-- **Conclusion:** consolidate contribution and future work without introducing new evidence.
-
-Restore the section's job before improving its individual sentences.
+- **Introduction and literature review.** Establish the gap and aim. Group sources by theme or position. Distinguish each cited author's claims from the present authors' interpretation.
+- **Methods.** Retain the named design, data, selection criteria, sequence and analysis. If the study type is unspecified, leave it unspecified everywhere, including notes.
+- **Results.** Keep each statistic with its original analysis. “The pattern persisted in the sensitivity analysis” does not license “the pattern remained statistically significant”. A p-value for the main analysis cannot fill that gap.
+- **Discussion.** Separate observation, comparison, interpretation and limitation. Agreement on direction does not imply agreement on magnitude. To qualify “evaporation caused the loss”, use “evaporation may have contributed to the loss”. Never substitute an unmentioned process such as leakage, even as a possibility.
+- **Conclusion.** Limit implications, recommendations and future work to the evidence supplied.
 
 ## Pass 3: Paragraph Logic
 
-Treat each paragraph as one local argument.
-
-1. Open with a sentence that signals the paragraph's controlling idea.
-2. Keep one dominant function: context, gap, method, result, interpretation, limitation, or implication.
-3. Arrange sentences so the reader can trace claim, evidence, explanation, qualification, consequence, or transition.
-4. Add the bridge when the reader would otherwise have to infer why the next sentence follows.
-5. End with a useful consequence or transition when the paragraph leads to another claim.
-
-Split a paragraph when it contains competing functions. Merge fragments when they repeat the same move without an independent purpose.
+Give each paragraph one controlling idea. Keep qualifications close to the claims they limit. Split competing arguments and merge repetitive fragments. Build a transition only when its relation is supported. Inserting “therefore” can create a new inference.
 
 ## Pass 4: Sentence Expression
 
-Only now polish sentence-level English.
-
-- Preserve variables, directionality, magnitude, uncertainty, and methodological limits.
-- Prefer concrete subjects and analytical verbs when they make the action visible.
-- Reduce nominalisations and stacked modifiers that hide who did what.
-- Start from known information and move to the new claim.
-- Replace vague connectors with the actual relation: contrast, cause, consequence, example, concession, or sequence.
-- Shorten overloaded sentences; do not create a chain of polished fragments.
-- Keep Results and Methods direct; qualify mechanisms and implications.
-
-A smoother sentence is not an improvement if it quietly changes scope or evidence strength.
+Start with familiar information, name the actor when known and prefer direct verbs to stacked nominalisations. Split overloaded sentences without losing their logical connection. Preserve the measurement scale, polarity and comparator. “Better” might mean a lower error or a higher score. Keep the original wording if the scale is unknown.
 
 ## Pass 5: Phrase And Register
 
 Select a Phrasebank pattern only after naming the rhetorical move.
 
-Use patterns to scaffold:
+### Phrase groups for evidence-sensitive edits
 
-- gap and importance statements;
-- methods and design descriptions;
-- results, quantities, and trends;
-- comparison and causal qualification;
-- definitions and examples;
-- citation stance and transitions;
-- cautious interpretation and recommendations.
+Read from the linked heading to the next group. Within a group, choose only expressions licensed by the source. Skip fragments and examples that imply a different design. For other moves use the [full index](index.md).
 
-Adapt the frame to the user's field and concepts. Do not repeat the same frame in adjacent sentences. Do not invent a reference, result, effect size, dataset, method, or mechanism to complete a template.
+| Need | Phrase group | Check before adapting |
+| --- | --- | --- |
+| Define a gap | [Identifying a knowledge gap in the field of study](introducing-work.md#identifying-a-knowledge-gap-in-the-field-of-study) | Limited evidence does not establish priority or novelty. |
+| Attribute an idea | [Reference to another writer's idea or position](referring-to-sources.md#reference-to-another-writers-idea-or-position) | Keep the original speaker and distinguish suggesting from demonstrating. |
+| Set the population | [Describing the characteristics of the sample](describing-methods.md#describing-the-characteristics-of-the-sample) | Distinguish those recruited from those analysed. |
+| Report a null result | [Stating a negative result](reporting-results.md#stating-a-negative-result) | Retain the outcome and test. Avoid implying equivalence. |
+| Describe an association | [Indicating a possible association](explaining-cause-and-effect.md#indicating-a-possible-association) | Resist causal verbs even when the page title mentions causality. |
+| Compare prior findings | [Comparing the result: supporting previous findings](discussing-findings.md#comparing-the-result-supporting-previous-findings) | Agreement on one outcome does not extend to the explanation. |
+| Offer a hypothesis | [Being cautious when giving explanations](using-cautious-language.md#being-cautious-when-giving-explanations) | Retain alternatives and the author's original level of confidence. |
+| Limit an implication | [Recognising the limitations of the current study](writing-conclusions.md#recognising-the-limitations-of-the-current-study) | Preserve the study's population, time period and conditions. |
 
 ## Pass 6: Full-Text Consistency Sweep
 
-Run this pass whenever the input contains multiple paragraphs, a section, or a manuscript.
+Check terminology, abbreviations, units, figure and table references, tense, voice and repeated frames across sections. Keep contribution claims at the same scope throughout.
 
-- Map each concept to one term and one abbreviation.
-- Standardise units, statistical expressions, table/figure references, and section labels.
-- Align tense and voice with section function.
-- Keep association, mechanism, implication, recommendation, and generalisation at distinct strength levels.
-- Smooth transitions so separately edited paragraphs still form one argument.
-- Remove repeated sentence frames introduced during line editing.
-- Keep citation stance consistent within each section.
-- Ensure the abstract, introduction, discussion, and conclusion describe the contribution at the same scope.
+For an authorised correction, distinguish three kinds of downstream text.
 
-## Output Patterns
+| Relation to the correction | Action | Example after a correction from four seasons to winter only |
+| --- | --- | --- |
+| A direct consequence | Update matching occurrences and dependent descriptions. | Revisit “year-round” in the abstract. |
+| New evidence required | Flag the affected claim or retain a visible question. | Do not reuse a four-season average as a winter estimate. |
+| Unrelated occurrence | Leave intact. | Keep four replicates. |
 
-Choose the smallest format that answers the request.
-
-- **Full rewrite:** revised text, then a concise note on structural or logic changes.
-- **Diagnostic review:** highest-impact issues first, grouped by manuscript, section, paragraph, and sentence level.
-- **Line edit:** revised prose and, when useful, a compact Original / Revised / Reason table.
-- **Style unification:** style profile, unified prose or targeted edits, and a short consistency note.
-- **Multi-pass revision:** state the pass order, then provide the revised text or targeted edits.
-- **Alternatives:** provide two or three versions only when the user asks for choices or materially different caution/length is defensible.
+Before changing a total, resolve “both”, “all”, “each” and “none” to the original subset. Preserve that subset in the revised attribute sentence unless the author also corrects the attribute. For example, “Both devices passed” becomes “Two devices passed” after more devices join the study. The additional devices' outcomes are unknown. Do not infer either success or failure for them.
 
 ## Quality Gate
 
-Before returning the result, verify:
+Privately check changed claims against the original, one at a time. Keep valid edits. For each difference, ask what the source states and what the author explicitly changed. Restore the smallest unsupported change without rewriting the rest.
 
-- scientific meaning, evidence strength, and uncertainty are preserved;
-- the highest visible problem was addressed before lower-level polishing;
-- each paragraph has a clear function and internal logic;
-- sentence changes improve clarity without making unsupported claims;
-- Phrasebank patterns are adapted naturally;
-- terminology, abbreviations, tense, citation stance, hedging, and contribution claims are consistent;
-- unresolved placeholders remain visible or are explicitly flagged.
+- **Population:** check each property separately. For a corrected total, retain the old subset size for any attribute that the correction does not address.
+- **Measurement:** keep the comparator, direction, unit, precision and test together. Preserve digits as digits and distinguish a decrease **by** an amount from a decrease **to** a value.
+- **Attribution:** check exactly which clause each citation supports. A shared finding does not imply shared methods or mechanisms. Remove unsupported explanations, including those expressed as possibilities.
+- **Completeness:** look back for lost qualifications, negative findings and placeholders. Repeat this check on any notes. Do not add a review report.
+
+## Output Patterns
+
+Treat the requested format as a limit. Choose one output and stop at its end.
+
+- **Edit or translation:** start with the first word of the manuscript. End at its last sentence. Retain the author's section labels and formatting. No preface, change log or commentary.
+- **Conditional note:** include it only for an actual unresolved issue of the kind the author specified. If the meaning is clear, return the text alone.
+- **Requested explanation:** after the artifact, count the requested sentences. Use them to state what you preserved and what you changed. Do not speculate about design, significance or why a result occurred.
+- **Diagnosis:** give the location and reason, without substitute prose. For conflicting counts, report each value with its actual section name. Leave out speculation about causes, consequences and unseen tables.
+- **Clarification:** ask for one missing fact at a time. For conflicting counts ask which value is authoritative. End at the question mark.

@@ -22,3 +22,4 @@ references/using-cautious-language.md
 references/writing-about-the-past-2.md
 references/writing-conclusions.md
 references/writing-definitions.md
+scripts/check_preservation.py

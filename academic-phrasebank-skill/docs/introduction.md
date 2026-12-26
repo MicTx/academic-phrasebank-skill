@@ -14,9 +14,11 @@ Academic Phrasebank Skill 处理的是这条边界。它帮助你起草、翻译
 
 一个更稳的改法是：
 
-> The intervention group had a higher recycling rate than the control group (β = 0.18, 95% CI 0.07–0.29, p = 0.002). This association does not establish that the intervention caused the increase or that the result generalises to all urban households.
+> Among the 248 households, the intervention group had a higher recycling rate than the control group (β = 0.18, 95% CI 0.07–0.29, p = 0.002). This association does not establish that the intervention caused the increase or that the result generalises to all urban households.
 
-第一句核对观察，第二句说明观察没有支持什么。语言变清楚的同时，证据没有变强。
+第一句报告观察，第二句说明证据的边界。这种改法适用于作者要求收窄结论的情形。如果只要求校对语法，保留作者原来的判断。允许附注时，再单独指出问题。
+
+数字和引文还在，并不一定代表含义没变。比如，原文的 `[REF]` 属于样本范围，把它移到应用建议后面，就改变了读者对引文支持内容的理解。核对两份稿件时，可以要求逐条检查数字和引文分别属于哪项主张，或使用[离线核对示例](tutorial.md#离线核对)。
 
 ## 它究竟在改什么
 
@@ -69,7 +71,7 @@ sentence, and phrase levels. Do not rewrite it yet. Keep [REF] unchanged.
 
 项目中的参考页来自公开的 [Manchester Academic Phrasebank](https://www.phrasebank.manchester.ac.uk/about-academic-phrasebank/)，覆盖研究背景、文献、方法、结果、讨论、结论，以及比较、因果、数量、趋势、举例、过渡和谨慎表达。
 
-这些页面提供句型和修辞动作，不提供你的数据或证据。上游页面、抓取范围和归属信息见 [source-coverage.md](../references/source-coverage.md) 和仓库根目录的 [NOTICE.md](../../NOTICE.md)。
+这些页面提供句型和修辞动作，不提供你的数据或证据。上游页面和抓取范围见[来源清单](../references/source-coverage.md)。源码仓库和发布包根目录的 `NOTICE.md` 记录了归属信息。
 
 ## 下一步
 

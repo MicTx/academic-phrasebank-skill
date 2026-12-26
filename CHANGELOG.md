@@ -4,6 +4,18 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
+### Added
+
+- Optional offline comparison of manuscript versions. Check protected terms, numbers, common units, citations and placeholders across a document or by claim ID.
+- Direct links to eight Phrasebank groups for wording decisions that affect evidence strength.
+
+### Fixed
+
+- The Discussion tutorial now keeps the cited comparison and the sample limitation attached to their original references.
+- The editing workflow distinguishes grammar-only work from authorised corrections and checks how changes affect related claims.
+
 ## [0.1.2] - 2026-12-20
 
 ### Fixed
@@ -50,7 +62,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 - Cleaned malformed inline HTML extraction and hidden layout markers in generated references.
 
-[Unreleased]: https://github.com/MicTx/academic-phrasebank-skill/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/MicTx/academic-phrasebank-skill/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/MicTx/academic-phrasebank-skill/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/MicTx/academic-phrasebank-skill/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/MicTx/academic-phrasebank-skill/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/MicTx/academic-phrasebank-skill/releases/tag/v0.1.0
