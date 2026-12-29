@@ -1,100 +1,82 @@
 # Academic Phrasebank Skill
 
-`academic-phrasebank-skill` 是面向 Codex 和 Claude Code、以证据为边界的科研英语编辑 skill。
+`academic-phrasebank-skill` 是面向 Codex 和 Claude Code、以证据为边界的科研英语编辑工具。
 
 [English](README.en.md) | [简体中文](README.md)
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/MicTx/academic-phrasebank-skill)](https://github.com/MicTx/academic-phrasebank-skill/releases/latest)
 
-它可以起草、翻译、重构、诊断和润色科研手稿，同时保留作者的证据、术语、引用和不确定性。
-
-核心原则很简单：**让语言和证据一样清楚，但不要让语言比证据更强。** 内置 Phrasebank 提供修辞模式，不会为手稿提供事实。
+用它起草、翻译、重构或润色英文手稿，也可以只诊断问题、比较两版文字。修改时要保留每条主张对应的数字、引文、术语和不确定性。
 
 > [!WARNING]
-> 这个 skill 改善表达和结构，但不会核验研究结果、创建参考文献，也不会让论点强于已有证据。
+> Phrasebank 提供表达方式，不提供研究证据。工具不会核验研究结果或补造参考文献。请自行复核事实、引文归属和结论强度。
 
-## 从这里开始
+## 安装
 
-1. 使用 `./install.sh` 安装 skill。
-2. 在 Codex 或 Claude Code 会话中调用 `$academic-phrasebank-skill`。
-3. 说明任务、手稿章节、需要保护的内容和交付格式。
+从可信的源码仓库或解压后的发布包运行。需要兼容 `sh` 的环境和常用 Unix 工具；日常编辑无需 Python。请将 `install.sh`、`skill-files.txt` 和 `academic-phrasebank-skill/` 放在同一目录。
+
+**升级前先备份本地修改。** 安装器会替换同名技能，并在两端更新成功后移除旧版目录 `academic-phrasebank-assistant` 和 `sci-academic-writing`。不会合并本地修改。
+
+```bash
+./install.sh
+```
+
+默认同时安装到 `~/.codex/skills/` 和 `~/.claude/skills/`。设置 `CODEX_HOME` 或 `CLAUDE_HOME` 可改变各自的上级目录；`CODEX_SKILLS_DIR` 和 `CLAUDE_SKILLS_DIR` 直接指定技能根目录，优先级更高。两端指向同一目录时只安装一次。
+
+只想试装？以下命令把两份副本放在新建的临时目录，不会更新常用目录：
+
+```bash
+trial=$(mktemp -d) &&
+CODEX_SKILLS_DIR="$trial/codex" CLAUDE_SKILLS_DIR="$trial/claude" ./install.sh &&
+printf '%s\n' "$trial"
+```
+
+若安装中断，请先看错误信息。若提示 `.academic-phrasebank-skill.lock`，确认没有其他安装在运行，保留该目录并按[恢复说明](SUPPORT.md#installation-recovery)处理，不要直接删除。
+
+## 开始使用
+
+打开新会话，在 Codex 中输入 `$academic-phrasebank-skill`，在 Claude Code 中输入 `/academic-phrasebank-skill`。说明章节、允许的改动和输出格式，例如：
 
 ```text
-$academic-phrasebank-skill
 Polish this Results paragraph. Preserve every number, citation, variable,
 and uncertainty marker. Do not add interpretation or references.
 ```
 
-如果还不清楚问题在哪一层，可以先请求诊断：
+还不确定哪里有问题？可以先要求诊断：
 
 ```text
-$academic-phrasebank-skill
 Diagnose this Discussion section at manuscript, section, paragraph,
 sentence, and phrase levels. Do not rewrite it yet. Keep [REF] unchanged.
 ```
 
-## 它会保护什么
-
-- 数字、单位、变量、统计符号、样本量和方向。
-- 术语、缩写、方法名、引用和 `[REF]` 等占位符。
-- 观察、关联、可能机制、含义和建议之间的证据差异。
-- 样本、研究设计和证据支持的范围。
-
-改稿时会核对每项数据和引文属于哪条主张。只要求改语法时，保留原来的科学判断。明确要求收窄结论或给出事实更正时，再同步检查摘要、正文和图表中受影响的表述。
-
-这个 skill 不会编造结果、机制、方法、参考文献或统计数据，也不会把 Phrasebank 示例中的 `X`、`Smith` 或 `Jones` 变成用户研究的事实。
+只改语法时保留作者的科学判断。明确给出事实更正时，再检查摘要、正文和图表中受影响的表述。不要把相关性写成因果关系，也不要把范例中的 `X`、`Smith` 或 `Jones` 当作研究事实。
 
 ## 比较两份稿件
 
-可以直接要求“逐条比较原稿和改稿，指出数字、引文归属或语气变化，先不要改写”。已有 UTF-8 纯文本文件时，还可以在技能目录用 Python 3.9 或以上版本离线检查。
+可直接要求“逐条对照原稿和改稿，指出数值、引文归属和语气变化，先不要改写”。已有 UTF-8 文件时，也可在技能目录用 Python 3.9 或更高版本离线核对：
 
 ```bash
 python3 scripts/check_preservation.py original.txt revised.txt
 ```
 
-普通模式按全文统计数字、常见单位、引文和占位符的出现次数。重排段落后，可用 [`--claims` 逐条核对](academic-phrasebank-skill/docs/tutorial.md#离线核对)，发现总数不变但引文换了位置的情况。标记一致仍需复核否定、方向、范围和证据强度。日常编辑无需安装 Python。
+默认比较全文的数字、常见单位、引文和占位符计数。重排段落后，使用[逐条核对示例](academic-phrasebank-skill/docs/tutorial.md#离线核对)：`--claims` 要求每行是唯一编号、制表符和正文，可发现总数不变的引文互换。用 `--protect TERM` 指定区分大小写的术语，可重复传入。
 
-## 选择合适的指南
+退出码：`0` 表示检测到的标记计数一致，`1` 表示有差异或缺少可核对标记，`2` 表示输入错误。计数一致不代表语义一致，仍需复核否定、方向、范围和证据强度。
 
-- [中文介绍](academic-phrasebank-skill/docs/introduction.md) 说明 skill 的用途和边界。
-- [教程](academic-phrasebank-skill/docs/tutorial.md) 通过一个受约束的 Results 修改示例说明使用方法。
-- [Skill 契约](academic-phrasebank-skill/SKILL.md) 是模型执行任务时遵循的契约。
-- [参考索引](academic-phrasebank-skill/references/index.md) 将任务路由到最小的参考文件集合。
-- [修订框架](academic-phrasebank-skill/references/revision-framework.md) 定义多层次修订流程。
+## 使用指南
 
-## 安装
-
-可以从源码仓库或发布归档运行安装器：
-
-```bash
-./install.sh
-```
-
-请保留安装器旁的 `skill-files.txt` 和技能目录。安装器只复制清单中的文件。再次运行会替换已安装的副本，两个目标都安装成功后才会删除旧名称 `academic-phrasebank-assistant` 和 `sci-academic-writing` 的目录。如有本地修改，请先备份。
-
-默认会同时安装到 Codex 和 Claude Code。可以使用独立目录进行 smoke test：
-
-```bash
-test_root=$(mktemp -d)
-CODEX_SKILLS_DIR="$test_root/codex" \
-CLAUDE_SKILLS_DIR="$test_root/claude" \
-./install.sh
-```
-
-可安装的 skill 名称是 `academic-phrasebank-skill`。
+- [中文介绍](academic-phrasebank-skill/docs/introduction.md)与[分步教程](academic-phrasebank-skill/docs/tutorial.md)：从一段 Results 开始练习。
+- [技能契约](academic-phrasebank-skill/SKILL.md)：明确允许的编辑范围和交付格式。
+- [参考索引](academic-phrasebank-skill/references/index.md)与[修订框架](academic-phrasebank-skill/references/revision-framework.md)：选择句组，或按层次诊断全文。
 
 ## 参考来源
 
-参考页来自曼彻斯特大学公开发布的 [Manchester Academic Phrasebank](https://www.phrasebank.manchester.ac.uk/about-academic-phrasebank/)。[来源覆盖说明](academic-phrasebank-skill/references/source-coverage.md)记录抓取页面、排除项、数量和来源 URL。
-
-参考页是修辞模式库，不是科学事实来源。应根据用户的论点改写模式，不能把示例当作证据。重新分发或修改上游材料前，请阅读 [NOTICE.md](NOTICE.md)。
+参考页整理自曼彻斯特大学公开发布的 [Manchester Academic Phrasebank](https://www.phrasebank.manchester.ac.uk/about-academic-phrasebank/)。[来源清单](academic-phrasebank-skill/references/source-coverage.md)列出页面、排除项、数量和原始网址。
 
 ## 帮助与贡献
 
-- [支持](SUPPORT.md) 说明使用问题或 bug 报告应包含哪些信息。
-- [安全策略](SECURITY.md) 说明如何私下报告漏洞。
-- [变更日志](CHANGELOG.md) 记录公开变更。
+- [支持与恢复](SUPPORT.md) · [安全报告](SECURITY.md) · [变更日志](CHANGELOG.md)
 
 ## 许可证
 
