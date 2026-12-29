@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: Version or commit
-      placeholder: "0.1.0 or 49fa42d"
+      placeholder: "Release tag or short Git commit from RELEASE.json"
     validations:
       required: true
   - type: dropdown
