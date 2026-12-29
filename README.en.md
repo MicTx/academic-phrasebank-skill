@@ -7,21 +7,38 @@
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/MicTx/academic-phrasebank-skill)](https://github.com/MicTx/academic-phrasebank-skill/releases/latest)
 
-It drafts, translates, restructures, diagnoses, and polishes scientific manuscripts while keeping the author's evidence, terminology, citations, and uncertainty visible.
-
-The central rule is simple: **make the language as clear as the evidence, and no stronger.** The bundled Phrasebank supplies rhetorical patterns. It does not supply facts for a manuscript.
+Draft, translate, restructure or polish a manuscript, diagnose a problem, or compare two versions. The skill keeps numbers, citations, terminology and uncertainty attached to the claims they support.
 
 > [!WARNING]
-> This skill improves wording and structure. It does not verify results, create references, or strengthen claims beyond the supplied evidence.
+> Phrasebank supplies patterns for writing, not evidence. The skill does not verify results or invent references. Review the facts, attribution and strength of each conclusion yourself.
+
+## Installation
+
+Run the installer in a trusted checkout or unpacked release. You need `sh` and common Unix utilities, but not Python for ordinary editing. Keep `install.sh`, `skill-files.txt` and `academic-phrasebank-skill/` together.
+
+**Back up local edits before upgrading.** Installation replaces the existing copies and retires the legacy directories `academic-phrasebank-assistant` and `sci-academic-writing` after both updates succeed. Local edits are not merged.
+
+```bash
+./install.sh
+```
+
+The defaults are `~/.codex/skills/` and `~/.claude/skills/`. `CODEX_HOME` and `CLAUDE_HOME` change their parent directories. `CODEX_SKILLS_DIR` and `CLAUDE_SKILLS_DIR` set the skill roots directly and take precedence. A shared directory is updated once.
+
+To try both installations without updating your usual directories, use a new temporary directory:
+
+```bash
+trial=$(mktemp -d) &&
+CODEX_SKILLS_DIR="$trial/codex" CLAUDE_SKILLS_DIR="$trial/claude" ./install.sh &&
+printf '%s\n' "$trial"
+```
+
+If installation stops, read the error first. If it mentions `.academic-phrasebank-skill.lock`, check for an active installer and follow [installation recovery](SUPPORT.md#installation-recovery). Do not delete a potential backup.
 
 ## Start here
 
-1. Install the skill with `./install.sh`.
-2. Invoke `$academic-phrasebank-skill` in a Codex or Claude Code session.
-3. State the task, manuscript section, protected content, and required output.
+Open a new session. Enter `$academic-phrasebank-skill` in Codex or `/academic-phrasebank-skill` in Claude Code. Name the section, permitted changes and output format, for example:
 
 ```text
-$academic-phrasebank-skill
 Polish this Results paragraph. Preserve every number, citation, variable,
 and uncertainty marker. Do not add interpretation or references.
 ```
@@ -29,72 +46,37 @@ and uncertainty marker. Do not add interpretation or references.
 If the problem is unclear, ask for a diagnosis first:
 
 ```text
-$academic-phrasebank-skill
 Diagnose this Discussion section at manuscript, section, paragraph,
 sentence, and phrase levels. Do not rewrite it yet. Keep [REF] unchanged.
 ```
 
-## What it protects
-
-- Numbers, units, variables, statistical notation, sample sizes, and directions.
-- Terminology, abbreviations, named methods, citations, and placeholders such as `[REF]`.
-- The difference between an observation, an association, a possible mechanism, an implication, and a recommendation.
-- The stated scope of the sample, design, and evidence.
-
-The skill keeps each value and citation with its claim. A grammar-only request leaves the author's scientific position intact. When you authorise a correction or ask to narrow a claim, it checks related statements in the supplied abstract, text and captions.
-
-The skill does not invent results, mechanisms, methods, references, or statistics. It does not turn `X`, `Smith`, or `Jones` from a Phrasebank example into a fact about a user's study.
+A grammar-only edit leaves the author's scientific position intact. Supply a factual correction to check related statements in the abstract, text and captions. Do not turn an association into causation or use example names such as `X`, `Smith` or `Jones` as evidence.
 
 ## Compare two versions
 
-Ask the skill to compare the original and revision claim by claim, flagging changed values, attribution or certainty without rewriting. For existing UTF-8 text files, you can also run an offline check from the skill directory with Python 3.9 or later.
+Ask for a claim-by-claim comparison of values, attribution and certainty without rewriting. For existing UTF-8 files, you can also run an offline check from the skill directory with Python 3.9 or later:
 
 ```bash
 python3 scripts/check_preservation.py original.txt revised.txt
 ```
 
-The default check counts numbers, common units, citations and placeholders across each file. To catch swapped citations after reordering, use [`--claims` with matching IDs](academic-phrasebank-skill/docs/tutorial.md#离线核对). Put one claim per line in each file, with a unique ID, a tab and its text. Repeat `--protect TERM` for exact terms. Exit codes are 0 for matching markers, 1 for differences or missing markers and 2 for input errors. Always check negation, direction, scope and certainty separately. Ordinary editing works without Python.
+The default check counts numbers, common units, citations and placeholders across each file. To catch swapped citations after reordering, use [`--claims` with matching IDs](academic-phrasebank-skill/docs/tutorial.md#离线核对). Put a unique ID, a tab and the claim text on each line. Repeat `--protect TERM` for exact, case-sensitive terms.
 
-## Choose the right guide
+Exit codes: `0` for matching marker counts, `1` for differences or missing markers, `2` for input errors. Matching counts do not establish matching meaning. Review negation, direction, scope and certainty separately.
 
-- [Introduction](academic-phrasebank-skill/docs/introduction.md) explains the skill's purpose and boundary.
-- [Tutorial](academic-phrasebank-skill/docs/tutorial.md) walks through a constrained Results revision.
-- [Skill contract](academic-phrasebank-skill/SKILL.md) is the execution contract used by the model.
-- [Reference index](academic-phrasebank-skill/references/index.md) routes a task to the smallest useful reference file.
-- [Revision framework](academic-phrasebank-skill/references/revision-framework.md) defines the multi-level revision passes.
+## Choose a guide
 
-## Installation
-
-Run the installer from this repository or from a release archive:
-
-```bash
-./install.sh
-```
-
-Keep `skill-files.txt` and the skill directory beside the installer. Only listed files are installed. Running the installer again replaces the installed copies. After both installations succeed, it removes the legacy directories `academic-phrasebank-assistant` and `sci-academic-writing`. Back up any local edits first.
-
-By default it installs to both Codex and Claude Code. Use separate directories for a smoke test:
-
-```bash
-test_root=$(mktemp -d)
-CODEX_SKILLS_DIR="$test_root/codex" \
-CLAUDE_SKILLS_DIR="$test_root/claude" \
-./install.sh
-```
-
-The installable skill keeps the name `academic-phrasebank-skill`.
+- [Introduction](academic-phrasebank-skill/docs/introduction.md) and [tutorial](academic-phrasebank-skill/docs/tutorial.md) (in Chinese): work through a Results revision.
+- [Skill contract](academic-phrasebank-skill/SKILL.md): editing permissions and output format.
+- [Reference index](academic-phrasebank-skill/references/index.md) and [revision framework](academic-phrasebank-skill/references/revision-framework.md): select a phrase group or diagnose a manuscript.
 
 ## Reference source
 
-The references are generated from the public [Manchester Academic Phrasebank](https://www.phrasebank.manchester.ac.uk/about-academic-phrasebank/) published by the University of Manchester. [Source coverage](academic-phrasebank-skill/references/source-coverage.md) records the fetched pages, exclusions, counts, and source URLs.
-
-Use a reference page as a pattern library for a rhetorical move. Adapt its frame to the user's claims; never treat its examples as evidence. See [NOTICE.md](NOTICE.md) before redistributing or modifying upstream-derived material.
+The references come from the University of Manchester's public [Manchester Academic Phrasebank](https://www.phrasebank.manchester.ac.uk/about-academic-phrasebank/). [Source coverage](academic-phrasebank-skill/references/source-coverage.md) lists the pages, exclusions, counts and original URLs.
 
 ## Help and contribution
 
-- [Support](SUPPORT.md) explains what to include in a usage question or bug report.
-- [Security policy](SECURITY.md) explains private vulnerability reporting.
-- [Changelog](CHANGELOG.md) records public changes.
+- [Support and recovery](SUPPORT.md) · [Security reports](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## License
 
